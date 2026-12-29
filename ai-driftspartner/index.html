@@ -11,17 +11,17 @@
 <meta property="og:title" content="AI-driftspartner — et AI-styringssystem for hele bedriften" />
 <meta property="og:description" content="Personlige AI-assistenter til leder og ansatte, koblet sammen til ett system som jobber i bakgrunnen — mens du jobber med kundene. Kartlegging, oppsett og løpende drift fra Vikingnet." />
 <meta property="og:site_name" content="Vikingnet" />
-<meta name="theme-color" content="#0A192F" />
+<meta name="theme-color" content="#FFFFFF" />
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "AI-driftspartner — implementering og drift av AI-system for bedrifter",
-  "provider": { "@type": "Organization", "name": "Vikingnet", "url": "https://vikingnet.no", "email": "hei@vikingnet.no", "telephone": "+4740163082" },
+  "provider": { "@type": "Organization", "name": "Vikingnet", "url": "https://vikingnet.no", "email": "hei@vikingnet.no", "telephone": "+4792630905" },
   "areaServed": { "@type": "Country", "name": "Norge" },
   "description": "Skreddersydd implementering av AI-assistenter og automatiserte arbeidsflyter for norske bedrifter, med løpende drift, helsesjekker og videreutvikling på abonnement.",
   "offers": [
@@ -33,107 +33,121 @@
 </script>
 <style>
   :root{
-    --bg:#060D17; --bg2:#0A192F; --card:#112240; --card2:#0d1b31;
-    --line:rgba(226,232,240,.10); --text:#E2E8F0; --muted:#9FB0C7; --muted2:#7d90ab;
-    --accent:#9D00FF; --accent2:#B042FF; --green:#10B981; --green2:#34D399;
-    --radius:18px;
+    --bg:#FAFAFA; --bg-soft:#F3F4F6; --card:#FFFFFF; --line:#E5E7EB;
+    --ink:#111827; --body:#5B6472; --body-dark:#3d4655;
+    --navy:#0A192F; --navy2:#060D17;
+    --purple:#A800F5; --purple2:#B26BFA; --purple-deep:#7C00C9; --lav:#F3E8FF;
+    --green:#10B981; --green-dark:#047857; --green-bg:#D1FAE5;
+    --radius:20px;
+    --shadow:0 6px 24px rgba(17,24,39,.06);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  body{background:var(--bg);color:var(--body);font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-  h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.01em}
+  h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.01em;color:var(--ink)}
   h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:14px}
-  .overline{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green2);margin-bottom:14px}
+  h1 em,h2 em{font-style:italic;color:var(--purple2)}
+  .overline{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--purple);margin-bottom:14px}
   section{padding:84px 0}
-  .lead{color:var(--muted);font-size:1.08rem;max-width:720px}
-  /* Header */
-  header{position:sticky;top:0;z-index:50;background:rgba(6,13,23,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
-  .logo{font-weight:800;font-size:1.25rem;text-decoration:none;letter-spacing:-.02em}
-  .logo span{background:linear-gradient(90deg,var(--accent2),var(--green2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .navlinks{display:flex;gap:28px;align-items:center}
-  .navlinks a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500}
-  .navlinks a:hover{color:var(--text)}
-  .btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px;font-size:1rem;border:0;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;box-shadow:0 8px 28px rgba(157,0,255,.35)}
-  .btn:hover{transform:translateY(-1px);box-shadow:0 12px 34px rgba(157,0,255,.45)}
+  .lead{color:var(--body);font-size:1.08rem;max-width:720px}
+  /* Header — hvit som på innholdssidene, mørk tekst, lilla CTA */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:18px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-wrap:nowrap;white-space:nowrap;width:max-content;max-width:100%}
+  .logomark{width:36px;height:36px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:600;font-size:1.25rem;background-image:linear-gradient(135deg,var(--navy) 30%,#2a1060);color:#fff;position:relative;overflow:hidden}
+  .logomark::after{content:"V";background:linear-gradient(180deg,#d8b4fe,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logotext{font-weight:800;font-size:1.22rem;letter-spacing:-.02em}
+  .logotext span{color:var(--purple)}
+  .navlinks{display:flex;gap:24px;align-items:center}
+  .navlinks a{color:var(--body-dark);text-decoration:none;font-size:.94rem;font-weight:500;white-space:nowrap}
+  .navlinks a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--purple-deep),var(--purple) 55%,#c026d3);color:#fff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px;font-size:1rem;border:0;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;box-shadow:0 8px 26px rgba(168,0,245,.35)}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 12px 32px rgba(168,0,245,.45)}
   .btn.small{padding:9px 20px;font-size:.92rem}
-  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);box-shadow:none}
-  .btn.ghost:hover{border-color:var(--accent2)}
-  /* Hero */
-  .hero{padding:92px 0 76px;background:radial-gradient(900px 480px at 85% -10%,rgba(157,0,255,.22),transparent 60%),radial-gradient(700px 420px at 0% 110%,rgba(16,185,129,.13),transparent 60%),var(--bg2);border-bottom:1px solid var(--line)}
-  .hero h1{font-size:clamp(2.2rem,5.2vw,3.6rem);max-width:820px}
-  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent2),var(--green2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero .lead{margin:22px 0 34px;font-size:1.15rem}
+  .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);box-shadow:none}
+  .btn.ghost:hover{border-color:var(--purple2)}
+  .btn.ghost.on-dark{border-color:rgba(255,255,255,.35);color:#fff}
+  .btn.ghost.on-dark:hover{border-color:#fff}
+  /* Hero — mørk som på forsiden */
+  .hero{padding:92px 0 80px;background:radial-gradient(900px 480px at 85% -10%,rgba(168,0,245,.28),transparent 60%),radial-gradient(700px 420px at 0% 115%,rgba(16,185,129,.10),transparent 60%),linear-gradient(180deg,var(--navy),var(--navy2));color:#E5EAF3}
+  .hero h1{color:#fff;font-size:clamp(2.2rem,5.2vw,3.6rem);max-width:840px}
+  .hero .overline{color:var(--purple2)}
+  .hero .lead{margin:22px 0 34px;font-size:1.15rem;color:#B9C4D6}
   .herocta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-  .heronote{margin-top:18px;color:var(--muted2);font-size:.92rem}
-  .heronote strong{color:var(--green2);font-weight:600}
-  /* Cards grid */
+  .heronote{margin-top:20px;color:#8fa1ba;font-size:.92rem}
+  .heronote strong{color:#6EE7B7;font-weight:600}
+  .heronote .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:1px}
+  /* Cards — hvite med lys kant og subtil skygge */
   .grid{display:grid;gap:18px;margin-top:42px}
   .grid.c3{grid-template-columns:repeat(3,1fr)}
   .grid.c2{grid-template-columns:repeat(2,1fr)}
-  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-  .card .ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(157,0,255,.14);color:var(--accent2);margin-bottom:16px}
-  .card .ico.green{background:rgba(16,185,129,.13);color:var(--green2)}
-  .card h3{font-size:1.12rem;font-weight:700;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:.98rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .card .ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--lav);color:var(--purple);margin-bottom:16px}
+  .card h3{font-size:1.12rem;font-weight:700;margin-bottom:8px;color:var(--ink)}
+  .card p{color:var(--body);font-size:.98rem}
   .card ul{list-style:none;margin-top:6px}
-  .card ul li{color:var(--muted);padding:5px 0 5px 28px;position:relative;font-size:.98rem}
-  .card ul li::before{content:"✓";position:absolute;left:2px;color:var(--green2);font-weight:700}
+  .card ul li{color:var(--body);padding:5px 0 5px 28px;position:relative;font-size:.98rem}
+  .card ul li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:800}
   /* Steps */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:42px}
-  .step{background:var(--card2);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-  .step .num{font-family:"Fraunces",serif;font-size:2rem;color:var(--accent2);line-height:1}
-  .step h3{margin:12px 0 8px;font-size:1.05rem}
-  .step p{color:var(--muted);font-size:.95rem}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .step .num{font-family:"Fraunces",serif;font-size:2rem;color:var(--purple);line-height:1}
+  .step h3{margin:12px 0 8px;font-size:1.05rem;color:var(--ink)}
+  .step p{color:var(--body);font-size:.95rem}
   /* Alt section */
-  .alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .alt{background:var(--bg-soft)}
   .split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
   .checklist{list-style:none;margin-top:20px}
-  .checklist li{padding:9px 0 9px 32px;position:relative;color:var(--muted)}
-  .checklist li::before{content:"✓";position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:rgba(16,185,129,.15);color:var(--green2);font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}
-  .checklist li strong{color:var(--text)}
-  /* Morning card (illustrative) */
-  .morning{background:linear-gradient(180deg,#0e2140,#0a1830);border:1px solid var(--line);border-radius:var(--radius);padding:26px;font-size:.95rem}
-  .morning .mhead{display:flex;justify-content:space-between;color:var(--muted2);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+  .checklist li{padding:9px 0 9px 32px;position:relative;color:var(--body)}
+  .checklist li::before{content:"✓";position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:var(--green-bg);color:var(--green-dark);font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .checklist li strong{color:var(--ink)}
+  /* Morning card — mørkt produktkort, som et utsnitt av systemet */
+  .morning{background:linear-gradient(180deg,#10233f,var(--navy));border-radius:var(--radius);padding:26px;font-size:.95rem;box-shadow:0 18px 44px rgba(10,25,47,.28);color:#B9C4D6}
+  .morning .mhead{display:flex;justify-content:space-between;color:#8fa1ba;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
   .morning h4{font-size:1.02rem;margin:14px 0 6px;color:#fff}
-  .morning p{color:var(--muted)}
-  .morning .tag{display:inline-block;background:rgba(16,185,129,.14);color:var(--green2);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;margin-left:8px;vertical-align:2px}
-  .morning .tag.purple{background:rgba(157,0,255,.18);color:var(--accent2)}
-  /* Pricing */
+  .morning .tag{display:inline-block;background:rgba(16,185,129,.18);color:#6EE7B7;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;margin-left:8px;vertical-align:2px}
+  .morning .tag.purple{background:rgba(168,0,245,.25);color:#d8b4fe}
+  /* Pricing — hvite kort; fremhevet med tykk mørk kant, som på /priser */
   .price .card{display:flex;flex-direction:column}
   .price .card ul{flex-grow:1}
-  .price .amount{font-family:"Fraunces",serif;font-size:2rem;color:#fff;margin:10px 0 2px}
-  .price .per{color:var(--muted2);font-size:.9rem;margin-bottom:14px}
-  .price .card.featured{border-color:rgba(157,0,255,.55);box-shadow:0 18px 50px rgba(157,0,255,.18)}
-  .badge{align-self:flex-start;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin-bottom:12px}
-  .price .btn{margin-top:auto;justify-content:center}
-  .fineprint{color:var(--muted2);font-size:.9rem;margin-top:22px;max-width:760px}
+  .price .amount{font-size:2rem;font-weight:800;color:var(--ink);margin:10px 0 2px;letter-spacing:-.02em}
+  .price .per{color:#8a94a6;font-size:.9rem;margin-bottom:14px}
+  .price .card.featured{border:2.5px solid var(--navy);box-shadow:0 16px 40px rgba(10,25,47,.12);position:relative}
+  .badge{align-self:flex-start;background:var(--lav);color:var(--purple-deep);font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+  .price .btn{margin-top:22px;justify-content:center}
+  .fineprint{color:#8a94a6;font-size:.9rem;margin-top:22px;max-width:760px}
   /* FAQ */
-  details{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px}
-  summary{cursor:pointer;font-weight:700;font-size:1.02rem;list-style:none}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px;box-shadow:var(--shadow)}
+  summary{cursor:pointer;font-weight:700;font-size:1.02rem;list-style:none;color:var(--ink)}
   summary::-webkit-details-marker{display:none}
-  details p{color:var(--muted);margin-top:10px}
-  /* Final CTA */
-  .final{background:radial-gradient(700px 380px at 50% 0%,rgba(157,0,255,.20),transparent 65%),var(--bg2);border-top:1px solid var(--line);text-align:center}
-  .final .lead{margin:16px auto 32px}
-  .final .contact{margin-top:26px;color:var(--muted)}
-  .final .contact a{color:var(--green2);text-decoration:none;font-weight:600}
-  /* Footer */
-  footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted2);font-size:.92rem}
-  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-  footer a{color:var(--muted);text-decoration:none}
-  footer a:hover{color:var(--text)}
+  details p{color:var(--body);margin-top:10px}
+  /* Final CTA — mørkt bånd som på forsiden */
+  .final{background:radial-gradient(700px 380px at 50% 0%,rgba(168,0,245,.25),transparent 65%),linear-gradient(180deg,var(--navy),var(--navy2));text-align:center;color:#B9C4D6}
+  .final h2{color:#fff}
+  .final .lead{margin:16px auto 32px;color:#B9C4D6}
+  .final .contact{margin-top:26px;color:#8fa1ba}
+  .final .contact a{color:#d8b4fe;text-decoration:none;font-weight:600}
+  /* Footer — svært mørk, som live */
+  footer{background:var(--navy2);padding:48px 0 34px;color:#8fa1ba;font-size:.92rem}
+  .foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px}
+  .foot h5{color:#fff;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+  .foot a{color:#aebdd2;text-decoration:none;display:block;padding:3px 0}
+  .foot a:hover{color:#fff}
+  .foot .brand p{margin-top:12px;max-width:300px}
+  .footbar{border-top:1px solid rgba(255,255,255,.08);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#7186a3;font-size:.85rem}
   @media (max-width:960px){
     .grid.c3,.steps{grid-template-columns:repeat(2,1fr)}
     .split{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr 1fr}
+    .navlinks a:not(.btn){display:none}
   }
   @media (max-width:640px){
     section{padding:60px 0}
     .grid.c3,.grid.c2,.steps{grid-template-columns:1fr}
-    .navlinks a:not(.btn){display:none}
     .hero{padding:64px 0 56px}
+    .foot{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -141,12 +155,16 @@
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="/">Viking<span>net</span></a>
+    <a class="logo" href="/"><span class="logomark"></span><span class="logotext">Viking<span>net</span></span></a>
     <nav class="navlinks">
       <a href="/tjenester">Tjenester</a>
+      <a href="/tjenester">Nettbutikk</a>
+      <a href="/tjenester">Portaler &amp; Systemer</a>
+      <a href="/ai-agenter">AI-agent</a>
       <a href="/priser">Priser</a>
       <a href="/om-oss">Om oss</a>
-      <a class="btn small" href="/kontakt">Kontakt oss</a>
+      <a href="/kontakt">Kontakt</a>
+      <a class="btn small" href="/kontakt">Få tilbud →</a>
     </nav>
   </div>
 </header>
@@ -159,9 +177,9 @@
     <p class="lead">Vi bygger et skreddersydd AI-system i bedriften din: en personlig AI-assistent til deg som leder — og til ansatte som trenger det — koblet sammen til ett styringssystem som fanger opp leads, følger opp kunder, holder orden på oppgaver og gir deg én samlet oversikt hver morgen. Du slipper å tenke på resten. Vi drifter og videreutvikler systemet for deg.</p>
     <div class="herocta">
       <a class="btn" href="/kontakt">Bestill kartlegging →</a>
-      <a class="btn ghost" href="#slik-fungerer-det">Slik fungerer det</a>
+      <a class="btn ghost on-dark" href="#slik-fungerer-det">Slik fungerer det</a>
     </div>
-    <p class="heronote"><strong>Maks to nye bedrifter i måneden.</strong> Oppsettet gjøres personlig av oss, ikke av en selger eller et skjema.</p>
+    <p class="heronote"><span class="dot"></span><strong>Maks to nye bedrifter i måneden.</strong> Oppsettet gjøres personlig av oss, ikke av en selger eller et skjema.</p>
   </div>
 </div>
 
@@ -169,11 +187,11 @@
 <section>
   <div class="wrap">
     <p class="overline">Kjenner du deg igjen?</p>
-    <h2>Det meste i bedriften bor i hodet ditt</h2>
+    <h2>Det meste i bedriften <em>bor i hodet ditt</em></h2>
     <p class="lead">Henvendelser som blir liggende. Oppfølging som glipper når dagen blir full. Tilbud som skulle vært sendt. En nettside som står stille. Ikke fordi du ikke jobber nok — men fordi alt avhenger av at du husker alt, hele tiden.</p>
     <div class="grid c3">
       <div class="card">
-        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div>
         <h3>Innboksen styrer dagen</h3>
         <p>Kundehenvendelser, leverandører og ansatte i én strøm — og det viktigste drukner i det uviktige før du rekker å se det.</p>
       </div>
@@ -195,21 +213,21 @@
 <section class="alt">
   <div class="wrap">
     <p class="overline">Hva dere får</p>
-    <h2>En digital medarbeiderstab som aldri sover</h2>
+    <h2>En digital medarbeiderstab <em>som aldri sover</em></h2>
     <p class="lead">Systemet bygges rundt deres bedrift — deres kunder, deres systemer og deres måte å jobbe på. Ikke en ferdig hyllevare dere må tilpasse dere til.</p>
     <div class="grid c3">
       <div class="card">
-        <div class="ico green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
         <h3>Personlig assistent til lederen</h3>
         <p>Din egen AI-assistent som kjenner bedriften, kundene og kalenderen din. Den forbereder svar, oppsummerer, følger opp og holder trådene samlet — du godkjenner det viktige.</p>
       </div>
       <div class="card">
-        <div class="ico green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
         <h3>Assistenter til ansatte</h3>
         <p>Flere i firmaet kan ha sin egen assistent, tilpasset rollen deres — salg, kundeservice, prosjekt eller administrasjon. Hver assistent kjenner sin persons oppgaver og prioriteringer.</p>
       </div>
       <div class="card">
-        <div class="ico green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></div>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></div>
         <h3>Koblet sammen til ett system</h3>
         <p>Assistentene deler det de skal dele — mål, oppgaver, kundestatus og kalendere — og ingenting annet. Sammen fungerer de som et styringssystem for hele selskapet, ikke som enkeltverktøy som lever hver for seg.</p>
       </div>
@@ -237,7 +255,7 @@
   <div class="wrap split">
     <div>
       <p class="overline">Slik ser det ut</p>
-      <h2>Dagen starter med oversikt, ikke innboks</h2>
+      <h2>Dagen starter med oversikt, <em>ikke innboks</em></h2>
       <p class="lead">I stedet for å åpne tre innbokser og to kalendere, får du én melding som forteller deg hva som faktisk betyr noe i dag. Alt annet er enten gjort, planlagt eller under kontroll.</p>
       <ul class="checklist">
         <li><strong>Krever deg nå:</strong> bare sakene der ditt valg faktisk trengs</li>
@@ -262,7 +280,7 @@
 <section class="alt" id="slik-fungerer-det">
   <div class="wrap">
     <p class="overline">Slik fungerer det</p>
-    <h2>Fra kartlegging til ferdig system på 2–4 uker</h2>
+    <h2>Fra kartlegging til ferdig system <em>på 2–4 uker</em></h2>
     <div class="steps">
       <div class="step">
         <div class="num">1</div>
@@ -288,12 +306,12 @@
   </div>
 </section>
 
-<!-- OWNERSHIP / SAFETY -->
+<!-- OWNERSHIP / WHY US -->
 <section>
   <div class="wrap split">
     <div>
       <p class="overline">Deres system — deres kontroll</p>
-      <h2>Bygget slik at dere aldri blir låst til oss</h2>
+      <h2>Bygget slik at dere <em>aldri blir låst til oss</em></h2>
       <p class="lead">Mange AI-leverandører holder kortene tett til brystet. Vi gjør det motsatte, fordi tillit er hele produktet:</p>
       <ul class="checklist">
         <li><strong>Dere eier alt:</strong> kontoer, data og oppsett står i deres navn — aldri vårt</li>
@@ -305,7 +323,7 @@
     </div>
     <div>
       <p class="overline">Hvorfor Vikingnet?</p>
-      <h2>Vi selger ikke teori. Vi kjører dette selv.</h2>
+      <h2>Vi selger ikke teori. <em>Vi kjører dette selv.</em></h2>
       <p class="lead">Vikingnet drives selv med nøyaktig denne modellen: AI-assistenter som håndterer salg, kundekontakt, nettsider og drift i bakgrunnen — mens menneskene konsentrerer seg om kundene.</p>
       <p class="lead" style="margin-top:16px">Det er derfor vi vet hvor det glipper i praksis, hva som faktisk sparer tid, og hva som bare er imponerende i en demo. Systemet deres bygges på erfaring fra ekte drift — ikke på løfter.</p>
       <p class="lead" style="margin-top:16px">Resultatet er en bedrift som svarer raskere, følger opp bedre og ser større ut enn den er — fordi arbeidet faktisk blir gjort, hver eneste dag.</p>
@@ -317,7 +335,7 @@
 <section class="alt price" id="priser">
   <div class="wrap">
     <p class="overline">Priser</p>
-    <h2>Fast pris. Ingen overraskelser.</h2>
+    <h2>Fast pris. <em>Ingen overraskelser.</em></h2>
     <p class="lead">Dere betaler for kartleggingen, for byggingen og for at noen faktisk passer på systemet etterpå. Programvare dere eier selv, betaler dere direkte — uten påslag fra oss. Alle priser eks. mva.</p>
     <div class="grid c3">
       <div class="card">
@@ -330,7 +348,7 @@
           <li>Konkret plan med prioritert rekkefølge</li>
           <li>Fast pris på implementeringen før dere bestemmer dere</li>
         </ul>
-        <a class="btn ghost" href="/kontakt" style="margin-top:22px">Start med kartlegging</a>
+        <a class="btn ghost" href="/kontakt">Start med kartlegging</a>
       </div>
       <div class="card featured">
         <div class="badge">Hele systemet</div>
@@ -345,7 +363,7 @@
           <li>Regler og grenser dere godkjenner</li>
           <li>Opplæring i deres egen hverdag</li>
         </ul>
-        <a class="btn" href="/kontakt" style="margin-top:22px">Snakk med oss om oppsett</a>
+        <a class="btn" href="/kontakt">Snakk med oss om oppsett</a>
       </div>
       <div class="card">
         <h3>Driftspartner</h3>
@@ -358,7 +376,7 @@
           <li>Månedsrapport: gjort, spart og neste steg</li>
           <li>Prioritert tilgang til oss ved behov</li>
         </ul>
-        <a class="btn ghost" href="/kontakt" style="margin-top:22px">Hold systemet i gang</a>
+        <a class="btn ghost" href="/kontakt">Hold systemet i gang</a>
       </div>
     </div>
     <p class="fineprint">Sparer systemet lederen alene fem timer i uka, tilsvarer det langt over månedsprisen i frigjort tid — før man regner med henvendelsene som ikke lenger glipper. Vi tar inn maks to nye bedrifter i måneden, fordi oppsett og oppfølging gjøres personlig.</p>
@@ -402,22 +420,45 @@
 <!-- FINAL CTA -->
 <section class="final">
   <div class="wrap">
-    <p class="overline">Neste steg</p>
-    <h2>Start med en kartlegging — så vet dere nøyaktig hva dere får</h2>
+    <p class="overline" style="color:var(--purple2)">Neste steg</p>
+    <h2>Start med en kartlegging — <em>så vet dere nøyaktig hva dere får</em></h2>
     <p class="lead">Ingen salgspresentasjon og ingen forpliktelser videre. Dere får en ærlig vurdering av hva et AI-system kan gjøre i deres bedrift, hva det koster — og hva det ikke kan gjøre.</p>
     <a class="btn" href="/kontakt">Bestill kartlegging til 9 900 kr →</a>
-    <p class="contact">Eller ta direkte kontakt: <a href="mailto:hei@vikingnet.no">hei@vikingnet.no</a> · <a href="tel:+4740163082">+47 40 16 30 82</a></p>
+    <p class="contact">Eller ta direkte kontakt: <a href="mailto:hei@vikingnet.no">hei@vikingnet.no</a> · <a href="tel:+4792630905">+47 926 30 905</a></p>
   </div>
 </section>
 
 <footer>
-  <div class="wrap foot">
-    <div>
-      <strong style="color:var(--text)">Vikingnet</strong> — en del av AI Chat Norge AS<br />
-      Vidjeveien 21, 3151 Tolvsrød · <a href="mailto:hei@vikingnet.no">hei@vikingnet.no</a> · <a href="tel:+4740163082">+47 40 16 30 82</a>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand">
+        <a class="logo" href="/" style="color:#fff"><span class="logomark"></span><span class="logotext">Viking<span style="color:var(--purple2)">net</span></span></a>
+        <p>Skreddersydde nettsider, systemer og AI-løsninger for norsk næringsliv.</p>
+        <p>AIChat Norge AS · Org.nr: 933 851 222 MVA<br />Vidjeveien 21, 3151 Tolvsrød</p>
+      </div>
+      <div>
+        <h5>Nettbutikk &amp; systemer</h5>
+        <a href="/tjenester">Nettbutikk</a>
+        <a href="/tjenester">Portaler &amp; systemer</a>
+        <a href="/priser">Priser</a>
+      </div>
+      <div>
+        <h5>AI &amp; automatisering</h5>
+        <a href="/ai-agenter">AI-agent</a>
+        <a href="/ai-driftspartner/">AI-driftspartner</a>
+        <a href="/tjenester">Alle tjenester</a>
+      </div>
+      <div>
+        <h5>Selskap &amp; kontakt</h5>
+        <a href="/om-oss">Om oss</a>
+        <a href="/kontakt">Kontakt</a>
+        <a href="mailto:hei@vikingnet.no">hei@vikingnet.no</a>
+        <a href="tel:+4792630905">+47 926 30 905</a>
+      </div>
     </div>
-    <div>
-      <a href="/tjenester">Tjenester</a> · <a href="/priser">Priser</a> · <a href="/personvern">Personvern</a> · <a href="/salgsvilkar">Salgsvilkår</a>
+    <div class="footbar">
+      <span>© 2026 Vikingnet. Alle rettigheter reservert.</span>
+      <span>Drives av AIChat Norge AS · Org.nr 933 851 222 · Kun B2B</span>
     </div>
   </div>
 </footer>
