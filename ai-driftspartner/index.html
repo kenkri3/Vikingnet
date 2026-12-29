@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI-driftspartner — Vi bygger et AI-styringssystem for bedriften din | Vikingnet</title>
+<meta name="description" content="Vikingnet implementerer et skreddersydd AI-system i bedriften din: personlige AI-assistenter til leder og ansatte, koblet sammen til ett styringssystem som fanger leads, følger opp kunder og gir deg én samlet oversikt hver morgen. Vi drifter og videreutvikler det for deg." />
+<link rel="canonical" href="https://vikingnet.no/ai-driftspartner/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vikingnet.no/ai-driftspartner/" />
+<meta property="og:title" content="AI-driftspartner — et AI-styringssystem for hele bedriften" />
+<meta property="og:description" content="Personlige AI-assistenter til leder og ansatte, koblet sammen til ett system som jobber i bakgrunnen — mens du jobber med kundene. Kartlegging, oppsett og løpende drift fra Vikingnet." />
+<meta property="og:site_name" content="Vikingnet" />
+<meta name="theme-color" content="#0A192F" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "AI-driftspartner — implementering og drift av AI-system for bedrifter",
+  "provider": { "@type": "Organization", "name": "Vikingnet", "url": "https://vikingnet.no", "email": "hei@vikingnet.no", "telephone": "+4740163082" },
+  "areaServed": { "@type": "Country", "name": "Norge" },
+  "description": "Skreddersydd implementering av AI-assistenter og automatiserte arbeidsflyter for norske bedrifter, med løpende drift, helsesjekker og videreutvikling på abonnement.",
+  "offers": [
+    { "@type": "Offer", "name": "Kartlegging", "price": "9900", "priceCurrency": "NOK", "description": "Fastpris kartlegging av bedriftens arbeidsflyter og AI-muligheter. Priser eks. mva." },
+    { "@type": "Offer", "name": "Implementering", "price": "29000", "priceCurrency": "NOK", "description": "Oppsett av bedriftens AI-system, fra kr 29 000 eks. mva avhengig av omfang." },
+    { "@type": "Offer", "name": "Driftspartner (abonnement)", "price": "3950", "priceCurrency": "NOK", "description": "Løpende drift, overvåking og videreutvikling fra kr 3 950 per måned eks. mva." }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#060D17; --bg2:#0A192F; --card:#112240; --card2:#0d1b31;
+    --line:rgba(226,232,240,.10); --text:#E2E8F0; --muted:#9FB0C7; --muted2:#7d90ab;
+    --accent:#9D00FF; --accent2:#B042FF; --green:#10B981; --green2:#34D399;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.01em}
+  h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:14px}
+  .overline{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green2);margin-bottom:14px}
+  section{padding:84px 0}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:720px}
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(6,13,23,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-weight:800;font-size:1.25rem;text-decoration:none;letter-spacing:-.02em}
+  .logo span{background:linear-gradient(90deg,var(--accent2),var(--green2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .navlinks{display:flex;gap:28px;align-items:center}
+  .navlinks a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500}
+  .navlinks a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px;font-size:1rem;border:0;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;box-shadow:0 8px 28px rgba(157,0,255,.35)}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 12px 34px rgba(157,0,255,.45)}
+  .btn.small{padding:9px 20px;font-size:.92rem}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);box-shadow:none}
+  .btn.ghost:hover{border-color:var(--accent2)}
+  /* Hero */
+  .hero{padding:92px 0 76px;background:radial-gradient(900px 480px at 85% -10%,rgba(157,0,255,.22),transparent 60%),radial-gradient(700px 420px at 0% 110%,rgba(16,185,129,.13),transparent 60%),var(--bg2);border-bottom:1px solid var(--line)}
+  .hero h1{font-size:clamp(2.2rem,5.2vw,3.6rem);max-width:820px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent2),var(--green2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .lead{margin:22px 0 34px;font-size:1.15rem}
+  .herocta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .heronote{margin-top:18px;color:var(--muted2);font-size:.92rem}
+  .heronote strong{color:var(--green2);font-weight:600}
+  /* Cards grid */
+  .grid{display:grid;gap:18px;margin-top:42px}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .grid.c2{grid-template-columns:repeat(2,1fr)}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .card .ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(157,0,255,.14);color:var(--accent2);margin-bottom:16px}
+  .card .ico.green{background:rgba(16,185,129,.13);color:var(--green2)}
+  .card h3{font-size:1.12rem;font-weight:700;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.98rem}
+  .card ul{list-style:none;margin-top:6px}
+  .card ul li{color:var(--muted);padding:5px 0 5px 28px;position:relative;font-size:.98rem}
+  .card ul li::before{content:"✓";position:absolute;left:2px;color:var(--green2);font-weight:700}
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:42px}
+  .step{background:var(--card2);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .step .num{font-family:"Fraunces",serif;font-size:2rem;color:var(--accent2);line-height:1}
+  .step h3{margin:12px 0 8px;font-size:1.05rem}
+  .step p{color:var(--muted);font-size:.95rem}
+  /* Alt section */
+  .alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .checklist{list-style:none;margin-top:20px}
+  .checklist li{padding:9px 0 9px 32px;position:relative;color:var(--muted)}
+  .checklist li::before{content:"✓";position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:rgba(16,185,129,.15);color:var(--green2);font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .checklist li strong{color:var(--text)}
+  /* Morning card (illustrative) */
+  .morning{background:linear-gradient(180deg,#0e2140,#0a1830);border:1px solid var(--line);border-radius:var(--radius);padding:26px;font-size:.95rem}
+  .morning .mhead{display:flex;justify-content:space-between;color:var(--muted2);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+  .morning h4{font-size:1.02rem;margin:14px 0 6px;color:#fff}
+  .morning p{color:var(--muted)}
+  .morning .tag{display:inline-block;background:rgba(16,185,129,.14);color:var(--green2);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;margin-left:8px;vertical-align:2px}
+  .morning .tag.purple{background:rgba(157,0,255,.18);color:var(--accent2)}
+  /* Pricing */
+  .price .card{display:flex;flex-direction:column}
+  .price .card ul{flex-grow:1}
+  .price .amount{font-family:"Fraunces",serif;font-size:2rem;color:#fff;margin:10px 0 2px}
+  .price .per{color:var(--muted2);font-size:.9rem;margin-bottom:14px}
+  .price .card.featured{border-color:rgba(157,0,255,.55);box-shadow:0 18px 50px rgba(157,0,255,.18)}
+  .badge{align-self:flex-start;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+  .price .btn{margin-top:auto;justify-content:center}
+  .fineprint{color:var(--muted2);font-size:.9rem;margin-top:22px;max-width:760px}
+  /* FAQ */
+  details{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;font-size:1.02rem;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  details p{color:var(--muted);margin-top:10px}
+  /* Final CTA */
+  .final{background:radial-gradient(700px 380px at 50% 0%,rgba(157,0,255,.20),transparent 65%),var(--bg2);border-top:1px solid var(--line);text-align:center}
+  .final .lead{margin:16px auto 32px}
+  .final .contact{margin-top:26px;color:var(--muted)}
+  .final .contact a{color:var(--green2);text-decoration:none;font-weight:600}
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted2);font-size:.92rem}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--text)}
+  @media (max-width:960px){
+    .grid.c3,.steps{grid-template-columns:repeat(2,1fr)}
+    .split{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    section{padding:60px 0}
+    .grid.c3,.grid.c2,.steps{grid-template-columns:1fr}
+    .navlinks a:not(.btn){display:none}
+    .hero{padding:64px 0 56px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">Viking<span>net</span></a>
+    <nav class="navlinks">
+      <a href="/tjenester">Tjenester</a>
+      <a href="/priser">Priser</a>
+      <a href="/om-oss">Om oss</a>
+      <a class="btn small" href="/kontakt">Kontakt oss</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <p class="overline">AI-implementering for norske bedrifter</p>
+    <h1>Et AI-system som jobber for hele bedriften — <em>mens du jobber med kundene</em></h1>
+    <p class="lead">Vi bygger et skreddersydd AI-system i bedriften din: en personlig AI-assistent til deg som leder — og til ansatte som trenger det — koblet sammen til ett styringssystem som fanger opp leads, følger opp kunder, holder orden på oppgaver og gir deg én samlet oversikt hver morgen. Du slipper å tenke på resten. Vi drifter og videreutvikler systemet for deg.</p>
+    <div class="herocta">
+      <a class="btn" href="/kontakt">Bestill kartlegging →</a>
+      <a class="btn ghost" href="#slik-fungerer-det">Slik fungerer det</a>
+    </div>
+    <p class="heronote"><strong>Maks to nye bedrifter i måneden.</strong> Oppsettet gjøres personlig av oss, ikke av en selger eller et skjema.</p>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section>
+  <div class="wrap">
+    <p class="overline">Kjenner du deg igjen?</p>
+    <h2>Det meste i bedriften bor i hodet ditt</h2>
+    <p class="lead">Henvendelser som blir liggende. Oppfølging som glipper når dagen blir full. Tilbud som skulle vært sendt. En nettside som står stille. Ikke fordi du ikke jobber nok — men fordi alt avhenger av at du husker alt, hele tiden.</p>
+    <div class="grid c3">
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div>
+        <h3>Innboksen styrer dagen</h3>
+        <p>Kundehenvendelser, leverandører og ansatte i én strøm — og det viktigste drukner i det uviktige før du rekker å se det.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3>Oppfølging glipper</h3>
+        <p>En lead som ikke får svar samme dag, er ofte en tapt kunde. Når oppfølgingen er manuell, er det et tidsspørsmål før noe faller mellom stolene.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg></div>
+        <h3>Ingen samlet oversikt</h3>
+        <p>Du vet mye om bedriften din — men ikke alt, ikke akkurat nå, og ikke uten å bruke tid på å lete, spørre og sjekke.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="alt">
+  <div class="wrap">
+    <p class="overline">Hva dere får</p>
+    <h2>En digital medarbeiderstab som aldri sover</h2>
+    <p class="lead">Systemet bygges rundt deres bedrift — deres kunder, deres systemer og deres måte å jobbe på. Ikke en ferdig hyllevare dere må tilpasse dere til.</p>
+    <div class="grid c3">
+      <div class="card">
+        <div class="ico green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3>Personlig assistent til lederen</h3>
+        <p>Din egen AI-assistent som kjenner bedriften, kundene og kalenderen din. Den forbereder svar, oppsummerer, følger opp og holder trådene samlet — du godkjenner det viktige.</p>
+      </div>
+      <div class="card">
+        <div class="ico green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Assistenter til ansatte</h3>
+        <p>Flere i firmaet kan ha sin egen assistent, tilpasset rollen deres — salg, kundeservice, prosjekt eller administrasjon. Hver assistent kjenner sin persons oppgaver og prioriteringer.</p>
+      </div>
+      <div class="card">
+        <div class="ico green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></div>
+        <h3>Koblet sammen til ett system</h3>
+        <p>Assistentene deler det de skal dele — mål, oppgaver, kundestatus og kalendere — og ingenting annet. Sammen fungerer de som et styringssystem for hele selskapet, ikke som enkeltverktøy som lever hver for seg.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>Vakter som passer på</h3>
+        <p>Faste kontroller som sjekker at leads blir fulgt opp, at nettsidene virker, at ingenting har stoppet — og varsler med én gang noe trenger et menneske.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <h3>Én morgenmelding</h3>
+        <p>Hver morgen får du én samlet melding: hva som krever deg i dag, hva som er gjort, hva som er på vei inn — og hva som kan vente. Resten har systemet allerede tatt seg av.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+        <h3>Vekst i bakgrunnen</h3>
+        <p>Nettsider og innhold som jobbes med løpende, synlighet som bygges over tid og salg som følges opp systematisk — så bedriften vokser også de ukene du har hendene fulle med drift.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MORNING EXAMPLE -->
+<section>
+  <div class="wrap split">
+    <div>
+      <p class="overline">Slik ser det ut</p>
+      <h2>Dagen starter med oversikt, ikke innboks</h2>
+      <p class="lead">I stedet for å åpne tre innbokser og to kalendere, får du én melding som forteller deg hva som faktisk betyr noe i dag. Alt annet er enten gjort, planlagt eller under kontroll.</p>
+      <ul class="checklist">
+        <li><strong>Krever deg nå:</strong> bare sakene der ditt valg faktisk trengs</li>
+        <li><strong>Nye henvendelser:</strong> sortert, prioritert og forberedt med svarutkast</li>
+        <li><strong>Salg og oppfølging:</strong> hvem som venter, og hva som er neste steg</li>
+        <li><strong>Drift:</strong> bekreftelse på at systemer og nettsider er oppe — eller varsel hvis ikke</li>
+      </ul>
+    </div>
+    <div class="morning" aria-label="Eksempel på morgenmelding">
+      <div class="mhead"><span>Morgenmelding</span><span>Kl. 08:40</span></div>
+      <h4>Krever deg nå <span class="tag">2 saker</span></h4>
+      <p>Tilbud til Berg Eiendom er klart til godkjenning. Ny kunde venter på svar om oppstartsdato.</p>
+      <h4>Salg <span class="tag purple">3 nye</span></h4>
+      <p>Tre nye henvendelser i natt — alle er besvart med forslag til neste steg. Ett møte er booket torsdag kl. 10.</p>
+      <h4>Drift <span class="tag">Alt i orden</span></h4>
+      <p>Nettside, booking og e-post sjekket i natt. Ingen avvik. Ukens innhold publiseres som planlagt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="alt" id="slik-fungerer-det">
+  <div class="wrap">
+    <p class="overline">Slik fungerer det</p>
+    <h2>Fra kartlegging til ferdig system på 2–4 uker</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Kartlegging</h3>
+        <p>Vi går gjennom bedriften sammen: hvor tiden forsvinner, hvor ting glipper, og hva som gir mest igjen først. Dere får en konkret plan med fast pris før vi bygger noe som helst.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Oppsett</h3>
+        <p>Vi setter opp assistentene, kobler dem til e-post, kalender og systemene dere allerede bruker, og bygger de faste jobbene og vaktene bedriften trenger.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Regler og opplæring</h3>
+        <p>Sammen setter vi grensene: hva systemet gjør på egen hånd, hva det forbereder til godkjenning, og hva som alltid skal til et menneske. Dere lærer å bruke det i praksis — i deres egen hverdag, ikke i et kurslokale.</p>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <h3>Drift og videreutvikling</h3>
+        <p>Vi følger med på at alt virker, justerer og bygger videre etter hvert som bedriften vokser. Dere får en kort rapport hver måned: hva systemet har gjort, og hva det har spart dere for.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OWNERSHIP / SAFETY -->
+<section>
+  <div class="wrap split">
+    <div>
+      <p class="overline">Deres system — deres kontroll</p>
+      <h2>Bygget slik at dere aldri blir låst til oss</h2>
+      <p class="lead">Mange AI-leverandører holder kortene tett til brystet. Vi gjør det motsatte, fordi tillit er hele produktet:</p>
+      <ul class="checklist">
+        <li><strong>Dere eier alt:</strong> kontoer, data og oppsett står i deres navn — aldri vårt</li>
+        <li><strong>Ingen påslag på programvare:</strong> verktøy og abonnementer dere bruker, betaler dere direkte til leverandøren</li>
+        <li><strong>Klare grenser:</strong> dere bestemmer hva systemet får gjøre selv, og hva som alltid skal godkjennes av et menneske først</li>
+        <li><strong>Data blir hos dere:</strong> hver ansatts assistent jobber med sin persons data, og deler kun det dere har avtalt på tvers</li>
+        <li><strong>Sier dere opp driftsavtalen,</strong> blir systemet stående hos dere. Vi forsvinner ikke med bedriften i lomma.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="overline">Hvorfor Vikingnet?</p>
+      <h2>Vi selger ikke teori. Vi kjører dette selv.</h2>
+      <p class="lead">Vikingnet drives selv med nøyaktig denne modellen: AI-assistenter som håndterer salg, kundekontakt, nettsider og drift i bakgrunnen — mens menneskene konsentrerer seg om kundene.</p>
+      <p class="lead" style="margin-top:16px">Det er derfor vi vet hvor det glipper i praksis, hva som faktisk sparer tid, og hva som bare er imponerende i en demo. Systemet deres bygges på erfaring fra ekte drift — ikke på løfter.</p>
+      <p class="lead" style="margin-top:16px">Resultatet er en bedrift som svarer raskere, følger opp bedre og ser større ut enn den er — fordi arbeidet faktisk blir gjort, hver eneste dag.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="alt price" id="priser">
+  <div class="wrap">
+    <p class="overline">Priser</p>
+    <h2>Fast pris. Ingen overraskelser.</h2>
+    <p class="lead">Dere betaler for kartleggingen, for byggingen og for at noen faktisk passer på systemet etterpå. Programvare dere eier selv, betaler dere direkte — uten påslag fra oss. Alle priser eks. mva.</p>
+    <div class="grid c3">
+      <div class="card">
+        <h3>Kartlegging</h3>
+        <div class="amount">9 900 kr</div>
+        <div class="per">Fastpris, engangsbeløp</div>
+        <ul>
+          <li>Gjennomgang av arbeidsflyter og systemer</li>
+          <li>Hvor tiden forsvinner — og hvor det glipper</li>
+          <li>Konkret plan med prioritert rekkefølge</li>
+          <li>Fast pris på implementeringen før dere bestemmer dere</li>
+        </ul>
+        <a class="btn ghost" href="/kontakt" style="margin-top:22px">Start med kartlegging</a>
+      </div>
+      <div class="card featured">
+        <div class="badge">Hele systemet</div>
+        <h3>Implementering</h3>
+        <div class="amount">fra 29 000 kr</div>
+        <div class="per">Engangsbeløp, fastpris etter kartlegging</div>
+        <ul>
+          <li>Personlig AI-assistent til leder</li>
+          <li>Assistenter til ansatte ved behov</li>
+          <li>Koblet mot e-post, kalender og nøkkelsystemer</li>
+          <li>Faste jobber og vakter som passer på driften</li>
+          <li>Regler og grenser dere godkjenner</li>
+          <li>Opplæring i deres egen hverdag</li>
+        </ul>
+        <a class="btn" href="/kontakt" style="margin-top:22px">Snakk med oss om oppsett</a>
+      </div>
+      <div class="card">
+        <h3>Driftspartner</h3>
+        <div class="amount">fra 3 950 kr</div>
+        <div class="per">Per måned, 12 måneders avtaleperiode</div>
+        <ul>
+          <li>Ukentlig helsesjekk av hele systemet</li>
+          <li>Varsling og utbedring når noe stopper</li>
+          <li>Løpende justeringer og videreutvikling</li>
+          <li>Månedsrapport: gjort, spart og neste steg</li>
+          <li>Prioritert tilgang til oss ved behov</li>
+        </ul>
+        <a class="btn ghost" href="/kontakt" style="margin-top:22px">Hold systemet i gang</a>
+      </div>
+    </div>
+    <p class="fineprint">Sparer systemet lederen alene fem timer i uka, tilsvarer det langt over månedsprisen i frigjort tid — før man regner med henvendelsene som ikke lenger glipper. Vi tar inn maks to nye bedrifter i måneden, fordi oppsett og oppfølging gjøres personlig.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <p class="overline">Spørsmål og svar</p>
+    <h2>Det folk pleier å lure på</h2>
+    <div style="margin-top:34px">
+      <details>
+        <summary>Hvor lang tid tar det før systemet er i gang?</summary>
+        <p>Typisk 2–4 uker fra kartlegging til ferdig oppsett, avhengig av hvor mange personer og systemer som skal kobles på. De første jobbene — for eksempel morgenmelding og lead-varsling — er vanligvis i drift allerede i første uke.</p>
+      </details>
+      <details>
+        <summary>Må de ansatte lære seg nye systemer?</summary>
+        <p>Nei. Systemet jobber i verktøyene dere allerede bruker — e-post, kalender og deres eksisterende fagsystemer. Assistentene møter hver person der de allerede er, og det meste av opplæringen handler om vaner, ikke om programvare.</p>
+      </details>
+      <details>
+        <summary>Hva skjer med dataene våre?</summary>
+        <p>De forblir deres. Kontoer og data står i bedriftens eget navn, tilganger styres av dere, og hver assistent deler kun det som er avtalt på tvers. Vi får aldri passordene deres, og trenger dem heller ikke.</p>
+      </details>
+      <details>
+        <summary>Kan systemet gjøre feil på egen hånd?</summary>
+        <p>Derfor settes grensene sammen med dere: Systemet kan forberede nesten alt, men handlinger som binder bedriften — tilbud, avtaler, utsendinger til kunder — går alltid til godkjenning hos et menneske først, med mindre dere uttrykkelig har bestemt noe annet for akkurat den oppgaven.</p>
+      </details>
+      <details>
+        <summary>Hva hvis vi sier opp driftsavtalen?</summary>
+        <p>Da står systemet igjen hos dere, ferdig satt opp og dokumentert. Driftspartner-abonnementet betaler for tilsyn, vedlikehold og videreutvikling — ikke for tilgangen til deres eget system.</p>
+      </details>
+      <details>
+        <summary>Passer dette for små bedrifter?</summary>
+        <p>Det passer best for bedrifter der leder og nøkkelpersoner drukner i oppfølging og administrasjon — typisk fra 2 til 50 ansatte. Er dere helt i startfasen uten volum ennå, er en av våre enklere AI-agenter ofte et bedre første steg. Det finner vi ut av i kartleggingen.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <p class="overline">Neste steg</p>
+    <h2>Start med en kartlegging — så vet dere nøyaktig hva dere får</h2>
+    <p class="lead">Ingen salgspresentasjon og ingen forpliktelser videre. Dere får en ærlig vurdering av hva et AI-system kan gjøre i deres bedrift, hva det koster — og hva det ikke kan gjøre.</p>
+    <a class="btn" href="/kontakt">Bestill kartlegging til 9 900 kr →</a>
+    <p class="contact">Eller ta direkte kontakt: <a href="mailto:hei@vikingnet.no">hei@vikingnet.no</a> · <a href="tel:+4740163082">+47 40 16 30 82</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <strong style="color:var(--text)">Vikingnet</strong> — en del av AI Chat Norge AS<br />
+      Vidjeveien 21, 3151 Tolvsrød · <a href="mailto:hei@vikingnet.no">hei@vikingnet.no</a> · <a href="tel:+4740163082">+47 40 16 30 82</a>
+    </div>
+    <div>
+      <a href="/tjenester">Tjenester</a> · <a href="/priser">Priser</a> · <a href="/personvern">Personvern</a> · <a href="/salgsvilkar">Salgsvilkår</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
